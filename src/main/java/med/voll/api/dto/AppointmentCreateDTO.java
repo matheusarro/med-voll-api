@@ -5,8 +5,7 @@ import jakarta.validation.constraints.NotNull;
 
 import java.time.LocalDateTime;
 
-public record AppointmentCreateDTO (
-        @NotNull
+public record AppointmentCreateDTO(
         Long doctorId,
 
         @NotNull
@@ -14,5 +13,8 @@ public record AppointmentCreateDTO (
 
         @NotNull
         @Future
-        LocalDateTime dateTime
-) {}
+        LocalDateTime dateTime,
+
+        SpecialityDTO speciality
+) {
+}
