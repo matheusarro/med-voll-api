@@ -1,6 +1,7 @@
 package med.voll.api.service;
 
 import med.voll.api.dto.AppointmentCreateDTO;
+import med.voll.api.dto.AppointmentDeleteDTO;
 import med.voll.api.dto.AppointmentDetailDTO;
 import med.voll.api.entity.AppointmentEntity;
 import med.voll.api.entity.DoctorEntity;
@@ -38,10 +39,20 @@ public class AppointmentService {
         DoctorEntity doctorEntity = getDoctorForAppointment(appointmentData);
 
 
-        AppointmentEntity appointmentEntity = new AppointmentEntity(null, doctorEntity, patientEntity, appointmentData.dateTime());
+        AppointmentEntity appointmentEntity = new AppointmentEntity(null, doctorEntity, patientEntity, appointmentData.dateTime(), null);
 
         appointmentRepository.save(appointmentEntity);
         return new AppointmentDetailDTO(appointmentEntity);
+    }
+
+    @Transactional
+    public void cancel(AppointmentDeleteDTO data) {
+        if (!appointmentRepository.existsById(data.appointmentId())) {
+            throw new IllegalArgumentException("Consulta informada não foi encontrada na base.");
+        }
+
+        AppointmentEntity appointment = appointmentRepository.getReferenceById(data.appointmentId());
+        appointment.cancel(data.reason());
     }
 
     private DoctorEntity getDoctorForAppointment(AppointmentCreateDTO appointmentData) {
