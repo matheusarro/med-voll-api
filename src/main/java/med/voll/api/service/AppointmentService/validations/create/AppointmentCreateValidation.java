@@ -1,4 +1,4 @@
-package med.voll.api.validations;
+package med.voll.api.service.AppointmentService.validations.create;
 
 import med.voll.api.dto.AppointmentCreateDTO;
 

@@ -1,4 +1,4 @@
-package med.voll.api.validations;
+package med.voll.api.service.AppointmentService.validations.create;
 
 
 import jakarta.persistence.EntityNotFoundException;
@@ -13,6 +13,7 @@ public class PatientIsActiveValidation implements AppointmentCreateValidation {
     @Autowired
     private PatientRepository patientRepository;
 
+    @Override
     public void validate(AppointmentCreateDTO appointment) {
         Long patientId = appointment.patientId();
 

@@ -1,4 +1,4 @@
-package med.voll.api.validations;
+package med.voll.api.service.AppointmentService.validations.create;
 
 import med.voll.api.dto.AppointmentCreateDTO;
 import med.voll.api.repository.AppointmentRepository;
@@ -12,6 +12,7 @@ public class DoctorTimeSlotValidation implements AppointmentCreateValidation {
     @Autowired
     private AppointmentRepository appointmentRepository;
 
+    @Override
     public void validate(AppointmentCreateDTO appointment) {
         Long doctorId = appointment.doctorId();
         LocalDateTime appointmentDateTime = appointment.dateTime();

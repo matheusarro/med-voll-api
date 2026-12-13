@@ -4,7 +4,7 @@ import jakarta.validation.Valid;
 import med.voll.api.dto.AppointmentCreateDTO;
 import med.voll.api.dto.AppointmentDeleteDTO;
 import med.voll.api.dto.AppointmentDetailDTO;
-import med.voll.api.service.AppointmentService;
+import med.voll.api.service.AppointmentService.AppointmentService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.transaction.annotation.Transactional;

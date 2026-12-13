@@ -1,4 +1,4 @@
-package med.voll.api.service;
+package med.voll.api.service.AppointmentService;
 
 import jakarta.persistence.EntityNotFoundException;
 import med.voll.api.dto.AppointmentCreateDTO;
@@ -10,7 +10,8 @@ import med.voll.api.entity.PatientEntity;
 import med.voll.api.repository.AppointmentRepository;
 import med.voll.api.repository.DoctorRepository;
 import med.voll.api.repository.PatientRepository;
-import med.voll.api.validations.AppointmentCreateValidation;
+import med.voll.api.service.AppointmentService.validations.create.AppointmentCreateValidation;
+import med.voll.api.service.AppointmentService.validations.delete.AppointmentDeleteValidation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -31,6 +32,8 @@ public class AppointmentService {
 
     @Autowired
     private List<AppointmentCreateValidation> appointmentCreateValidations;
+
+    @Autowired List<AppointmentDeleteValidation> appointmentDeleteValidations;
 
     @Transactional
     public AppointmentDetailDTO create(AppointmentCreateDTO appointmentData) {
@@ -62,6 +65,8 @@ public class AppointmentService {
         if (!appointmentRepository.existsById(data.appointmentId())) {
             throw new IllegalArgumentException("Consulta informada não foi encontrada na base.");
         }
+
+        appointmentDeleteValidations.forEach(validation -> validation.validate(data));
 
         AppointmentEntity appointment = appointmentRepository.getReferenceById(data.appointmentId());
         appointment.cancel(data.reason());
