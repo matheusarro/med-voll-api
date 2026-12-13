@@ -12,7 +12,7 @@ public record AppointmentCreateDTO(
         Long patientId,
 
         @NotNull
-        @Future
+        @Future(message = "A consulta deve ser marcada em uma data a partir de hoje.")
         LocalDateTime dateTime,
 
         SpecialityDTO speciality

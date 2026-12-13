@@ -22,4 +22,6 @@ public interface DoctorRepository extends JpaRepository<DoctorEntity, Long> {
                 limit 1
             """)
     DoctorEntity findRandomDoctorForAppointment(SpecialityDTO speciality, @NotNull @Future LocalDateTime localDateTime);
+
+    boolean existsBySpeciality(SpecialityDTO speciality);
 }

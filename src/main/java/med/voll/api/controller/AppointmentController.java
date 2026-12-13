@@ -20,7 +20,7 @@ public class AppointmentController {
     @Transactional
     public ResponseEntity<AppointmentDetailDTO> createAppointment(@RequestBody @Valid AppointmentCreateDTO appointmentData) {
         AppointmentDetailDTO appointment = appointmentService.create(appointmentData);
-        return ResponseEntity.ok(new AppointmentDetailDTO(null, null, null, null));
+        return ResponseEntity.ok(appointment);
     }
 
     @DeleteMapping
